@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tonight's Pick 🎥 ᴰᵉᵛ ᵇʸ ᵀʰᵃʳⁱⁿᵈᵘ</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="tonight'spick.png" type="image/x-icon" />
+  </head>
+  <body>
+    <main class="app">
+      <!-- HERO / CINEMATIC BANNER -->
+      <section class="hero">
+        <!-- fallback image -->
+        <div class="hero-fallback"></div>
+
+        <!-- cinematic video -->
+        <video id="heroVideo" autoplay muted loop playsinline>
+          <source src="Movie.mp4" type="video/mp4" />
+        </video>
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+          <div class="hero-badge">Tonight's Pick</div>
+          <h2 class="hero-title">Let us decide. One choice. No overwhelm.</h2>
+          <p class="hero-sub">
+            Cinematic suggestions powered by TMDB & OMDb — single pick, less
+            scrolling.
+          </p>
+        </div>
+
+        <div class="grain"></div>
+        <div class="vignette"></div>
+      </section>
+
+      <!-- top small header (keeps your original copy but more compact) -->
+      <header class="top compact">
+        <div>
+          <h1>What Should I Watch Tonight?</h1>
+          <p class="lead">
+            Answer quick one-word questions — get a single perfect pick. Movie
+            or TV flows.
+          </p>
+        </div>
+
+        <div class="mode-card">
+          <div class="badge">Live</div>
+        </div>
+      </header>
+
+      <!-- QUESTIONS (leave layout / logic untouched) -->
+      <section class="card controls">
+        <div class="mode-toggle" role="tablist" aria-label="Choose mode">
+          <button id="mode-movie" class="mode active" aria-pressed="true">
+            Movie
+          </button>
+          <button id="mode-tv" class="mode" aria-pressed="false">
+            TV Show
+          </button>
+        </div>
+
+        <form id="questionForm" class="questions" autocomplete="off" novalidate>
+          <!-- JS renders questions here -->
+        </form>
+
+        <div class="actions">
+          <button
+            id="regenerate"
+            class="btn ghost"
+            title="Get an alternate single pick"
+          >
+            Regenerate Choice
+          </button>
+          <button id="decide" class="btn primary">Decide For Me</button>
+        </div>
+      </section>
+
+      <!-- BIG RESULT CARD -->
+      <section id="output" class="card result" hidden>
+        <div class="poster" id="poster"><!-- img goes here --></div>
+
+        <div class="meta">
+          <div class="title-row">
+            <h2 id="title" class="movie-title">Title</h2>
+            <div class="meta-actions">
+              <a
+                id="goto"
+                target="_blank"
+                rel="noopener"
+                class="btn small ghost"
+                title="Open on TMDB / external"
+                >Open</a
+              >
+            </div>
+          </div>
+
+          <!-- highlight badges: type, runtime, rating, year -->
+          <div class="badges" id="badges">
+            <!-- populated by JS -->
+          </div>
+
+          <div class="small highlight" id="details">
+            Type • Duration • Rating
+          </div>
+
+          <!-- timeline / tv-plan (if tv) -->
+          <div id="tvPlan" class="tv-plan"></div>
+
+          <div id="why" class="why small"></div>
+
+          <div class="controls-row">
+            <button id="playOn" class="btn primary small">
+              Show more (TMDB)
+            </button>
+            <button id="newSearch" class="btn ghost small">New search</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <small
+          >Tip: For best results, allow a few seconds while we gather runtimes
+          and ratings from TMDB/OMDb.</small
+        >
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
